@@ -1,0 +1,278 @@
+---
+import { movement } from '../mechanism'
+import AtlasDial from './AtlasDial.astro'
+import Studies from './Studies.astro'
+import { path, guide, eras, countries, atlasNotes } from '../knowledge'
+---
+
+<section id="mechanics" class="lesson dark">
+  <div class="wrap">
+    <div class="legend">
+      <span class="dash"></span>How it works
+    </div>
+    <h2>
+      What makes a watch <em>tick?</em>
+    </h2>
+    <div class="tabs" id="kinds">
+      {['Mechanical', 'Quartz', 'Spring Drive'].map((kind, i) => (
+        <button aria-pressed={i === 0}>{kind}</button>
+      ))}
+    </div>
+    <div class="spread">
+      <div class="drawing">
+        <div id="machine" set:html={movement('lab')} />
+        <div id="loupe" hidden></div>
+        <div id="comparison" hidden></div>
+        <button id="magnify" class="link">
+          10× escapement loupe
+        </button>
+        <div class="playback">
+          <select id="rate" aria-label="Mechanical beat rate">
+            {[18000, 19800, 28800, 36000].map((v) => (
+              <option selected={v === 19800} value={v}>
+                {v.toLocaleString('en-US')} vph
+              </option>
+            ))}
+          </select>
+          <button id="listen" aria-pressed="false">
+            Beat off
+          </button>
+          <button id="pause">Pause</button>
+          <button id="slow" aria-pressed="false">
+            ¼ speed
+          </button>
+        </div>
+      </div>
+      <div class="notes">
+        <div id="labText" aria-live="polite"></div>
+        <div id="wind">
+          <div class="meter">
+            <small>Power reserve</small>
+            <small id="reserve"></small>
+          </div>
+          <div class="fuel">
+            <i></i>
+          </div>
+          <div class="row">
+            <button class="pill" id="turn">
+              Wind crown ↻
+            </button>
+            <button class="link" id="drain">
+              Run down
+            </button>
+          </div>
+        </div>
+        <div class="row" id="sequence">
+          <button id="backStep" aria-label="Previous part" class="round">
+            ←
+          </button>
+          <button class="link" id="forwardStep">
+            Next part →
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="steps" id="path">
+      {path.map(([name], i) => (
+        <button aria-pressed={i === 0}>
+          <small>0{i + 1}</small>
+          {name}
+        </button>
+      ))}
+    </div>
+    <p class="caption" id="schematic">
+      The vintage 1570 beats 19,800 times an hour. Other speeds are for comparison. The diagram
+      simplifies the gear train and stretches the brief contacts in the loupe. Tap a phase to freeze it.
+    </p>
+  </div>
+</section>
+<section id="workshop" class="lesson">
+  <div class="wrap">
+    <div class="legend">
+      <span class="dash"></span>Workshop <b>/</b> Rolex Oyster Perpetual Date · Ref. 1500
+    </div>
+    <h2>
+      Build a watch <em>from scratch.</em>
+    </h2>
+    <div class="spread">
+      <div class="drawing" id="bench">
+        <div id="assembly" set:html={movement('work')} />
+        <p id="inspect" class="caption" hidden></p>
+        <p id="placement" class="caption">
+          Drag the orange handle to the ring, or use the fit button.
+        </p>
+        <div class="row playback">
+          <button id="benchSound" aria-pressed="false">
+            Beat off
+          </button>
+          <button class="link" id="freeze">
+            Pause
+          </button>
+          <button class="link" id="view">
+            Exploded view
+          </button>
+          <button class="link" id="share">
+            Copy link ↗
+          </button>
+        </div>
+      </div>
+      <div class="notes">
+        <div class="progress"></div>
+        <div id="stageText" aria-live="polite"></div>
+        <div id="parts"></div>
+        <p id="definition"></p>
+        <div id="result" hidden>
+          <canvas width="640" height="110" aria-label="Simulated timing trace"></canvas>
+          <div class="row readings">
+            <b id="daily"></b>
+            <small>
+              19,800 vph · <span id="swing">260°</span> · <span id="gap">0.4 ms</span>
+            </small>
+          </div>
+          <div class="trim">
+            <svg viewBox="-48 -48 96 96" class="weights" aria-label="Paired balance weights">
+              <path
+                d="M-42 0A42 42 0 1 0 42 0A42 42 0 1 0 -42 0M-42 0H42M0 -42V42"
+                fill="none"
+                stroke="#a27a35"
+                stroke-width="4"
+              />
+              <circle r="6" fill="#ac3620" />
+              <circle r="6" fill="#ac3620" />
+            </svg>
+            <button class="round" id="minus" aria-label="Slower by one second per day">
+              −
+            </button>
+            <input
+              id="adjust"
+              type="range"
+              min="-44"
+              max="12"
+              value="0"
+              aria-label="Balance weight adjustment"
+            />
+            <button class="round" id="plus" aria-label="Faster by one second per day">
+              +
+            </button>
+          </div>
+          <p id="feedback" role="status"></p>
+          <details id="diagnostics">
+            <summary>Read the trace</summary>
+            <p>
+              Each dot is a simulated beat. A rising line means the watch gains time. Beat error is the
+              difference between alternating intervals. Amplitude is how far the balance swings from
+              rest. Change either example independently.
+            </p>
+            <div class="controls">
+              <label>
+                Beat error, ms
+                <input id="error" type="range" min="0" max="2" step=".1" value=".4" />
+              </label>
+              <label>
+                Balance amplitude, degrees
+                <input id="amplitude" type="range" min="185" max="300" step="5" value="260" />
+              </label>
+            </div>
+            <p>
+              See the swing in the exploded view. This exercise uses simulated inputs and does not
+              certify a watch.
+            </p>
+          </details>
+          <label class="signature">
+            Bench name <input id="collector" placeholder="Optional" maxlength="26" />
+          </label>
+        </div>
+        <div class="row">
+          <button class="pill" id="fit"></button>
+          <button class="link" id="undo">
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+    <p class="caption">
+      A seven-stage illustration inspired by{' '}
+      <a href="https://www.youtube.com/watch?v=tjd6eZc3oRs" target="_blank" rel="noreferrer">
+        Red Dead Restoration’s teardown ↗
+      </a>
+      . Parts are grouped to explain their roles. The final step turns the watch dial-side up.
+    </p>
+  </div>
+</section>
+<section id="guide" class="lesson">
+  <div class="wrap">
+    <div class="legend">
+      <span class="dash"></span>Field guide
+    </div>
+    <h2>
+      Learn to <em>look closer.</em>
+    </h2>
+    <Studies />
+    <div class="legend">
+      <span class="dash"></span>Reference library
+    </div>
+    <div class="tabs" id="topics">
+      {[...Object.keys(guide), '1996 – 2026'].map((t, i) => (
+        <button aria-pressed={i === 0}>{t}</button>
+      ))}
+    </div>
+    {Object.entries(guide).map(([, items], i) => (
+      <div class="chapter" hidden={i !== 0}>
+        {items.map(([title, body], j) => (
+          <details name="entry" id={'entry-' + i + '-' + j} open={!i && !j}>
+            <summary>{title}</summary>
+            <p>{body}</p>
+          </details>
+        ))}
+      </div>
+    ))}
+    <div class="chapter timeline" hidden>
+      <small>Thirty years on the wrist · Selected milestones</small>
+      <div id="epoch" aria-live="polite"></div>
+      <input type="range" id="year" aria-label="Timeline year" min="0" max={eras.length - 1} value="0" />
+      <div class="years">
+        {eras.map(([year, name]) => (
+          <button aria-label={year + ' · ' + name}>{year}</button>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="atlas">
+    <div class="wrap">
+      <div class="legend">
+        <span class="dash"></span>Around the world
+      </div>
+      <h2>
+        Six places, <em>twelve watches.</em>
+      </h2>
+      <p>
+        Explore a house and a smaller maker in each country. These pairings follow brand roots and
+        individual design choices.
+      </p>
+      {countries.map(([country, house, model, micro, pick], i) => (
+        <article>
+          <div>
+            <small>
+              0{i + 1} · {atlasNotes[i][0]}
+            </small>
+            <h3>{country}</h3>
+            <p>{atlasNotes[i][1]}</p>
+          </div>
+          {[house, micro].map((brand, j) => (
+            <details>
+              <summary>
+                <AtlasDial country={i} indie={j} />
+                <span>
+                  <small>{j ? 'Independent / microbrand' : 'Established'}</small>
+                  <strong>{brand}</strong>
+                  {j ? pick : model}
+                </span>
+              </summary>
+              <p>{atlasNotes[i][j + 2]}</p>
+            </details>
+          ))}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

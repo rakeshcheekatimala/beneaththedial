@@ -1,0 +1,226 @@
+---
+import '../style.css'
+import { watches } from '../watches'
+import Lessons from '../components/Lessons.astro'
+const nav = [
+  ['collection', 'Collection'],
+  ['mechanics', 'How it works'],
+  ['workshop', 'Workshop'],
+  ['guide', 'Field guide'],
+]
+const directions = ['Previous', 'Next']
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Learn to read a dive bezel, time a race, follow a moon phase and assemble a mechanical watch. An interactive field guide for curious collectors."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" as="image" href="/images/sub.webp" />
+    <title>Watchcraft — An interactive guide to watches</title>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" fill="none" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#collection">
+          <img src="/mark.svg" width="37" height="37" alt="" />
+          Watchcraft
+        </a>
+        <nav id="primary">
+          {nav.map(([id, label], i) => (
+            <a href={'#' + id} class:list={[{ active: i === 0 }]}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div class="tools">
+          <button id="rain" aria-pressed="false" aria-label="Rain off">
+            <span class="wave" aria-hidden="true">
+              {[5, 12, 20, 9, 16, 6].map((h, i) => (
+                <i style={'height:' + h + 'px;animation-delay:-' + i * 0.41 + 's'} />
+              ))}
+            </span>
+            <span>
+              Rain <span id="rainState">off</span>
+            </span>
+          </button>
+          <button id="search" aria-label="Search Watchcraft">
+            <svg
+              viewBox="0 0 24 24"
+              width="23"
+              height="23"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <circle cx="10.4" cy="10.4" r="7.4" />
+              <path d="m16 16 5.4 5.4" />
+            </svg>
+          </button>
+          <button id="menu" aria-controls="primary" aria-expanded="false" aria-label="Menu">
+            <svg width="24" height="24" stroke="currentColor">
+              <path d="M2 8h20M2 16h20" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="collection" aria-label="Watch collection">
+        <div class="stage">
+          <div class="wrap scene">
+            <div class="copy">
+              <div class="legend">
+                <span class="dash"></span>
+                <span id="type">Dive watch</span>
+                <b>/</b>
+                <span id="ref">Ref. 124060</span>
+              </div>
+              <h1 aria-live="polite">
+                <span>Rolex</span>
+                <em>Submariner</em>
+              </h1>
+              <p id="story">{watches[0].story}</p>
+              <button class="pill" id="explore">
+                <span id="tryTitle">Time a dive</span>{' '}
+                <svg>
+                  <use href="#arrow" />
+                </svg>
+              </button>
+            </div>
+            <div class="display">
+              <svg class="scale" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+                <circle cx="300" cy="300" r="268" stroke="#cccac3" stroke-width=".8" />
+                <circle
+                  cx="300"
+                  cy="300"
+                  r="236"
+                  stroke="#d9d7d0"
+                  stroke-width=".85"
+                  stroke-dasharray="2 4"
+                />
+                {Array.from({ length: 240 }, (_, i) => (
+                  <path
+                    transform={'rotate(' + i * 1.5 + ' 300 300)'}
+                    d={'M300 32' + 'v' + (i % 20 === 0 ? 19 : i % 4 === 0 ? 11 : 5)}
+                    stroke={i % 60 === 0 ? '#cb4427' : i % 4 === 0 ? '#888880' : '#b5b3aa'}
+                    stroke-width={i % 60 === 0 ? 2 : 0.8}
+                  />
+                ))}
+              </svg>
+              <div class="art" id="art">
+                <img
+                  id="product"
+                  src="/images/sub.webp"
+                  alt="Rolex Submariner"
+                  fetchpriority="high"
+                  draggable="false"
+                />
+              </div>
+              {watches[0].pins.map(([name, x, y], i) => (
+                <button
+                  style={'--x:' + (50 + (x - 50) * 0.682) + '%;--y:' + y + '%'}
+                  aria-label={name}
+                  class={'pin p' + i}
+                  data-pin={i}
+                >
+                  <span class="pin-line">
+                    <svg preserveAspectRatio="none" viewBox="0 0 100 40" aria-hidden="true">
+                      <path
+                        d={i === 1 ? 'M0 0H100' : 'M0 0L29 39H100'}
+                        fill="none"
+                        vector-effect="non-scaling-stroke"
+                      />
+                    </svg>
+                  </span>
+                  <span class="point"></span>
+                  <span class="tag">{name}</span>
+                </button>
+              ))}
+            </div>
+            <div class="pager">
+              {directions.map((d, i) => (
+                <button class="round" id={i ? 'next' : 'prev'} aria-label={d + ' watch'}>
+                  <svg>
+                    <use href="#arrow" />
+                  </svg>
+                </button>
+              ))}
+              <span id="number">01</span>
+              <span class="track">
+                <i></i>
+              </span>
+              <span>06</span>
+            </div>
+          </div>
+        </div>
+        <div class="shelf">
+          <div class="wrap choices">
+            {watches.map((w, i) => (
+              <button data-watch={i} aria-pressed={i === 0}>
+                <img width="58" height="84" alt="" src={'/images/' + w.id + '-small.webp'} />
+                <span>
+                  <small>{w.maker}</small>
+                  {w.name}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div id="experiments" class="wrap lesson">
+          <div class="legend">
+            <span class="dash"></span>Try the dial
+          </div>
+          <div class="tabs">
+            {['Dive bezel', 'Tachymeter', 'Moon phase', 'GMT', 'Spring Drive', 'Field time'].map(
+              (label, i) => (
+                <button data-demo={i}>{label}</button>
+              ),
+            )}
+          </div>
+          <div class="demo"></div>
+          <details id="facts">
+            <summary></summary>
+            <div></div>
+          </details>
+        </div>
+      </section>
+      <Lessons />
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#collection">
+          <img src="/mark.svg" width="30" height="30" alt="" />
+          Watchcraft
+        </a>
+        <p>
+          An independent guide for collectors. Product photographs belong to their respective makers.
+        </p>
+        <button id="sources">Sources ↗</button>
+      </div>
+    </footer>
+    <dialog aria-labelledby="modal-title">
+      <form method="dialog">
+        <button class="round close" aria-label="Close">
+          ×
+        </button>
+      </form>
+      <div id="inside"></div>
+    </dialog>
+    <script>
+      import '../app'
+    </script>
+  </body>
+</html>

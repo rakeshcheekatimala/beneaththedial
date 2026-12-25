@@ -1,0 +1,75 @@
+---
+interface Props {
+  country: number
+  indie: number
+}
+const { country, indie } = Astro.props
+const id = country * 2 + indie
+const color = [
+  '#262929',
+  '#41665b',
+  '#eeede7',
+  '#f6e3bb',
+  '#32425c',
+  '#f6f3e9',
+  '#f1e7da',
+  '#354b57',
+  '#29383a',
+  '#237578',
+  '#272727',
+  '#252d30',
+][id]
+const ink = [2, 3, 5, 6].includes(id) ? '#373831' : '#f4e6c8'
+const dive = [0, 7, 8, 11].includes(id)
+const sub = id === 4
+---
+
+<svg viewBox="-55 -55 110 110" aria-hidden="true" class="portrait">
+  {id === 6 ? (
+    <>
+      <rect x="-35" y="-47" width="70" height="94" fill={color} stroke="#a09b90" stroke-width="3" />
+      <path d="M-34 -51V51M34 -51V51" stroke="#766e60" stroke-width="6" />
+      <rect x="-20" y="-32" width="40" height="64" fill="none" stroke={ink} />
+    </>
+  ) : (
+    <>
+      <circle r="50" fill={color} stroke="#aea99e" stroke-width="3" />
+      {dive && (
+        <>
+          <circle r="39" fill="none" stroke="#dfcdae" />
+          <path d="M-4 -47H4L0 -41Z" fill={ink} />
+        </>
+      )}
+    </>
+  )}
+  {id === 1 &&
+    Array.from({ length: 7 }, (_, i) => (
+      <path d={'M-36 ' + (i * 9 - 27) + 'h72'} stroke="#ffffff35" stroke-width="2" />
+    ))}
+  {id === 10 &&
+    [-23, 0, 23].map((x) => <circle cx={x} cy={x ? 0 : 23} r="10" stroke={ink} fill="none" />)}
+  {sub && (
+    <>
+      <circle cx="-14" cy="-10" r="27" stroke={ink} fill="none" />
+      <circle cx="-14" cy="23" r="15" fill={color} stroke={ink} />
+      <circle cx="27" cy="-12" r="12" fill="#dda94f" />
+      <circle cx="32" cy="-15" r="10" fill={color} />
+    </>
+  )}
+  <g
+    transform={
+      sub ? 'translate(-14 -10) scale(.55)' : id === 6 ? 'scale(.65 1)' : dive ? 'scale(.8)' : ''
+    }
+  >
+    {Array.from({ length: 12 }, (_, i) => (
+      <path d="M0 -44v6" stroke={ink} stroke-width={dive ? 4 : 2} transform={'rotate(' + i * 30 + ')'} />
+    ))}
+    <path d="M-19 -13L0 0L31 -17" stroke={id === 6 ? '#2a568c' : ink} stroke-width="3.5" fill="none" />
+    <path
+      d={id === 9 ? 'M0 0L-28 30L-27 23' : 'M5 -8L-19 35'}
+      stroke={id === 2 ? '#325385' : '#e1784d'}
+      stroke-width={id === 9 ? 3 : 1.25}
+      fill="none"
+    />
+  </g>
+</svg>
