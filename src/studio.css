@@ -1,0 +1,251 @@
+.brand {
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-size: 30px;
+}
+.ambience {
+  display: flex;
+  gap: 18px;
+  position: absolute;
+  right: 0;
+  bottom: 7%;
+  z-index: 2;
+}
+.ambience button,
+.studio .link {
+  font-size: 14px;
+  min-height: 40px;
+}
+.ambience button:hover {
+  color: var(--red);
+}
+#lumeNote {
+  position: absolute;
+  right: 0;
+  bottom: 15%;
+  font: 12px var(--mono);
+}
+#glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px #7cdaff);
+}
+.night .stage {
+  background: #10151a;
+  color: #eee;
+}
+.night #story,
+.night .pager span {
+  color: #c2cace;
+}
+.night .art {
+  filter: brightness(0.13);
+}
+.night .pin {
+  visibility: hidden;
+}
+.night .scale {
+  opacity: 0.16;
+}
+.night #glow {
+  opacity: 1;
+}
+.night .round:hover {
+  color: #222;
+}
+#glow,
+.art,
+.scale {
+  transition:
+    opacity 0.55s,
+    filter 0.55s;
+}
+.studio {
+  border-block: 1px solid var(--line);
+  margin: 18px 0;
+}
+.studio summary {
+  font: 36px var(--serif);
+  letter-spacing: -0.02em;
+}
+.specimen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+  padding: 30px 0 44px;
+}
+.specimen > * {
+  min-width: 0;
+}
+.specimen svg,
+.specimen canvas {
+  width: 100%;
+  max-height: 305px;
+  display: block;
+  margin: auto;
+}
+.specimen p,
+#calibrate p {
+  line-height: 1.55;
+  color: var(--grey);
+  margin: 16px 0;
+}
+.specimen .row,
+.specimen .tabs {
+  margin: 16px 0;
+}
+.specimen button + button {
+  margin-left: 5px;
+}
+.specimen .pill {
+  padding: 0 18px;
+  display: inline-flex;
+}
+#finish {
+  padding-bottom: 30px;
+}
+#boxLab {
+  margin-bottom: 16px;
+}
+#eye {
+  margin-bottom: 65px;
+}
+#cam,
+#fingerCam,
+#pawls,
+#rotor,
+#ratchet {
+  transition: transform 0.34s;
+}
+#scaleLine {
+  height: 25px;
+  border: 2px solid #bd4620;
+  border-bottom: none;
+  margin: 20px 0;
+}
+#calibrate {
+  overflow: auto;
+}
+#actual {
+  min-width: max-content;
+  padding: 24px 0;
+}
+#actual .tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 210px;
+}
+#physical {
+  border-radius: 50%;
+  background: #272922;
+  border: 4px solid #bfbab1;
+  position: relative;
+  margin: 48px auto;
+  isolation: isolate;
+}
+#physical i {
+  position: absolute;
+  width: 60%;
+  top: 50%;
+  left: 20%;
+  transform: translateY(-50%);
+  border-inline: 5px solid #adaba3;
+  z-index: -1;
+}
+#physical:after {
+  content: '';
+  position: absolute;
+  width: 95%;
+  height: 95%;
+  top: 2.5%;
+  left: 2.5%;
+  border-radius: 100%;
+  background: repeating-conic-gradient(#fff 0deg 1deg, #272922 1deg 30deg);
+  box-shadow: inset 0 0 0 1px #444;
+}
+#measure {
+  max-width: 230px;
+}
+#boxLab fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+#boxLab input,
+#boxLab select {
+  font: 14px Instrument;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.pair {
+  display: flex;
+}
+.pair svg {
+  width: 50%;
+}
+@media (max-width: 1020px) {
+  .brand {
+    font-size: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .brand {
+    font-size: 22px;
+  }
+  .ambience,
+  #lumeNote {
+    position: static;
+  }
+  .ambience {
+    grid-row: 6;
+  }
+  #lumeNote:empty {
+    display: none;
+  }
+  #lumeNote {
+    font-size: 11px;
+    text-align: center;
+  }
+  .specimen {
+    grid-template-columns: 100%;
+    gap: 18px;
+  }
+  .studio summary {
+    font-size: 29px;
+  }
+  .specimen svg {
+    max-height: 240px;
+  }
+}
+@media (max-width: 430px) {
+  #rain > span:last-child {
+    display: none;
+  }
+  .brand {
+    font-size: 21px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  #glow,
+  .scale,
+  #cam,
+  #fingerCam,
+  #pawls,
+  #rotor,
+  #ratchet {
+    transition: none;
+  }
+}

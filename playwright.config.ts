@@ -3,7 +3,7 @@ export default defineConfig({
   testDir: 'tests',
   workers: 3,
   timeout: 25000,
-  use: { baseURL: 'https://watchcraft.test', reducedMotion: 'reduce', actionTimeout: 3500 },
+  use: { baseURL: 'https://beneaththedial.test', reducedMotion: 'reduce', actionTimeout: 3500 },
   projects: [
     { name: 'desktop', use: { browserName: 'chromium', viewport: { width: 1366, height: 825 } } },
     {

@@ -1,6 +1,6 @@
 # Beneath the Dial
 
-An interactive guide to how watches work and how to choose a first watch. The site currently runs under the name **Watchcraft**.
+An interactive guide to how watches work and how to choose a first watch.
 
 - **Collection** — Explore six watches, turn a dive bezel, time a kilometre and uncover the two moons behind a moon-phase display.
 - **Movement lab** — Wind a mainspring, freeze the escapement mid-tick and compare mechanical beats with quartz and Spring Drive.
@@ -16,7 +16,7 @@ npm ci
 npm run dev
 ```
 
-For offline use, run `npm run standalone` and open `Watchcraft.html` in a browser. Git excludes this generated file.
+For offline use, run `npm run standalone` and open `BeneathTheDial.html` in a browser. Git excludes this generated file.
 
 ## Verification
 
@@ -33,3 +33,10 @@ Vercel can build the Astro project with `npm run build` and serve `dist`. The si
 - The Sources panel links to manufacturer specifications, movement explanations and Red Dead Restoration’s teardown. Product photos are locally cropped and converted to WebP from Rolex, Seiko, Hamilton, Longines and Grand Seiko product assets. Permission for public redistribution of these photos has not been verified. Clear rights or replace them before publication.
 - The 10× label describes a teaching close-up. Contact phases are stretched and the illustrations are schematic. The ±2 s/d goal is an exercise. Changing the simulated rate affects the trace and beat clock. Beat error and amplitude are separate example inputs.
 - The rain uses generated noise and filtered pulses, enabled by the listener. The fonts are supplied by Fontsource. Their license files are included in the installed font packages.
+
+## Interactive studies
+
+- Switch off the lights for illustrated luminous markers, or change the lighting angle to compare hand facets and plate finishes.
+- Search for a tourbillon, perpetual calendar or automatic winding to open a working diagram. Try the workshop fault cases to see how a change affects the trace. The simulations simplify real mechanisms and cannot diagnose a watch.
+- The ear test uses synthesized pulses. The optional microphone study requires a secure context, AudioWorklet and permission. It processes audio locally for up to 15 seconds and releases the microphone when closed or hidden. It looks for 1, 5, 5.5, 6, 8 or 10 pulses per second. Noise and missed ticks can mislead it. It cannot measure daily error or authenticate a watch.
+- Match a standard card’s short edge to the reference line to estimate case size at the current screen zoom. Compare three watches, save the box as a PNG and practice spotting details in the illustrated comparisons.

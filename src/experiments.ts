@@ -1,3 +1,4 @@
+import { sound } from './sound'
 import type { Watch } from './watches'
 import { ticks } from './mechanism'
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -282,15 +283,18 @@ export function experiment(w: Watch, root: HTMLElement) {
     face.onpointermove = (e) => {
       if (!face.hasPointerCapture(e.pointerId)) return
       const a = angle(e)
+      if (((last - a + 540) % 360) - 180 < -1) sound('block')
       remainder = Math.max(0, remainder + ((last - a + 540) % 360) - 180)
       last = a
       if (remainder >= 3) {
+        sound('bezel')
         clicks = (clicks + Math.floor(remainder / 3)) % 120
         remainder %= 3
         update()
       }
     }
     action('click').onclick = () => {
+      sound('bezel')
       clicks = (clicks + 1) % 120
       update()
     }

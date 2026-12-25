@@ -22,7 +22,24 @@ const directions = ['Previous', 'Next']
     />
     <link rel="icon" href="/mark.svg" />
     <link rel="preload" as="image" href="/images/sub.webp" />
-    <title>Watchcraft — An interactive guide to watches</title>
+    <link rel="canonical" href="https://beneaththedial.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://beneaththedial.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {['og', 'twitter'].map((prefix) => (
+      <>
+        {Object.entries({
+          title: 'Beneath the Dial',
+          description:
+            'Wind a movement, listen to a heartbeat and build a watch. An interactive guide to horology.',
+          image: 'https://beneaththedial.vercel.app/share.png',
+          'image:alt': 'Beneath the Dial with a brass mechanical watch movement on ivory paper',
+        }).map(([key, content]) => (
+          <meta {...{ [prefix === 'og' ? 'property' : 'name']: prefix + ':' + key, content }} />
+        ))}
+      </>
+    ))}
+    <title>Beneath the Dial — An interactive guide to watches</title>
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -36,7 +53,7 @@ const directions = ['Previous', 'Next']
       <div class="wrap bar">
         <a class="brand" href="#collection">
           <img src="/mark.svg" width="37" height="37" alt="" />
-          Watchcraft
+          Beneath the Dial
         </a>
         <nav id="primary">
           {nav.map(([id, label], i) => (
@@ -56,7 +73,7 @@ const directions = ['Previous', 'Next']
               Rain <span id="rainState">off</span>
             </span>
           </button>
-          <button id="search" aria-label="Search Watchcraft">
+          <button id="search" aria-label="Search Beneath the Dial">
             <svg
               viewBox="0 0 24 24"
               width="23"
@@ -120,6 +137,7 @@ const directions = ['Previous', 'Next']
                   />
                 ))}
               </svg>
+              <div id="glow" aria-hidden="true"></div>
               <div class="art" id="art">
                 <img
                   id="product"
@@ -150,6 +168,15 @@ const directions = ['Previous', 'Next']
                 </button>
               ))}
             </div>
+            <div class="ambience">
+              <button id="night" aria-pressed="false">
+                ☾ Lights out
+              </button>
+              <button id="clicks" aria-pressed="false">
+                Clicks off
+              </button>
+            </div>
+            <span id="lumeNote" role="status"></span>
             <div class="pager">
               {directions.map((d, i) => (
                 <button class="round" id={i ? 'next' : 'prev'} aria-label={d + ' watch'}>
@@ -196,6 +223,7 @@ const directions = ['Previous', 'Next']
             <div></div>
           </details>
         </div>
+        <div id="finish" class="wrap"></div>
       </section>
       <Lessons />
     </main>
@@ -203,7 +231,7 @@ const directions = ['Previous', 'Next']
       <div class="wrap">
         <a class="brand" href="#collection">
           <img src="/mark.svg" width="30" height="30" alt="" />
-          Watchcraft
+          Beneath the Dial
         </a>
         <p>
           An independent guide for collectors. Product photographs belong to their respective makers.

@@ -1,3 +1,8 @@
+import { night } from './studio'
+import { sound } from './sound'
+import './acoustic'
+import './machines'
+import './collect'
 import { graph, amplitude, rate, daily, adjust, placement, stack } from './bench'
 import { watches } from './watches'
 import { studies } from './studies'
@@ -20,6 +25,7 @@ let selected = 0
 function select(index: number) {
   selected = (index + watches.length) % watches.length
   const w = watches[selected]
+  night(selected)
   $('#tryTitle').textContent = w.experiment
   cleanup()
   cleanup = experiment(w, $('.demo'))
@@ -166,6 +172,9 @@ all('[data-demo]').forEach((el, i) => (el.onclick = () => change(i)))
 $('#explore').onclick = () => explore()
 all('.pin').forEach((pin, i) => (pin.onclick = () => explore(selected, i)))
 const sources = [
+  ['Breguet · Tourbillon', 'https://www.breguet.com/en/tourbillon'],
+  ['IWC · Perpetual calendar', 'https://www.iwc.com/ww-en/specials/perpetual-calendar-history'],
+  ['Seiko · Magic Lever', 'https://www.seikowatches.com/us-en/products/presage/presage-movement-info'],
   [
     'Rolex · Microstella and balance inertia',
     'https://newsroom-content.rolex.com/-/media/project/rolex/newsroom/rolex-newsroom-int/brochures/en/02_rolex_balance_wheel_english_2022.pdf',
@@ -414,6 +423,7 @@ $('#drain').onclick = () => {
 }
 $('#turn').onclick = () => {
   energy = Math.min(1, energy + 0.2)
+  sound('wind')
   windTarget++
   if (reduced.matches || paused) wind = windTarget
   if (section === 2) lab(0, 0)
@@ -535,6 +545,7 @@ $('#fit').onclick = () => {
     if (Math.abs(rate()) <= 2) record()
     return
   }
+  sound('seat')
   advance(stage + 1)
   benchTime = 0
   if (stage === 7) tick(0)
@@ -580,7 +591,7 @@ function record() {
   g.fillRect(0, 0, 1500, 950)
   g.fillStyle = '#1d1e1b'
   g.font = '600 46px Instrument'
-  g.fillText('Watchcraft', 88, 110)
+  g.fillText('Beneath the Dial', 88, 110)
   g.font = '25px Mono'
   g.fillText('BENCH RECORD   /   001', 88, 242)
   g.font = '112px SerifText'
@@ -608,7 +619,7 @@ function record() {
   g.fillStyle = '#d74924'
   g.fillRect(-2, -230, 4, 265)
   const a = document.createElement('a')
-  a.download = 'watchcraft-001.png'
+  a.download = 'beneath-the-dial-001.png'
   a.href = c.toDataURL()
   a.click()
 }
@@ -697,7 +708,7 @@ reduced.addEventListener('change', () => {
 
 function search() {
   popup(
-    'Watchcraft',
+    'Beneath the Dial',
     'Search',
     '<input id="query" type="search" placeholder="Try winding, panda or moon phase" aria-label="Search watches and guide"/><div id="matches"></div>',
   )
@@ -755,6 +766,23 @@ function search() {
         $('#studies').scrollIntoView()
       },
     })),
+    ...all('details.studio').flatMap((panel) =>
+      Array.from(panel.querySelectorAll<HTMLButtonElement>(':scope > .tabs button')).map((button) => ({
+        label: button.textContent!,
+        category: panel.querySelector('summary')!.textContent!,
+        keywords: 'Studio',
+        open: () => {
+          dialog.close()
+          const details = panel as HTMLDetailsElement
+          if (details.open) button.click()
+          else {
+            details.addEventListener('toggle', () => button.click(), { once: true })
+            details.open = true
+          }
+          requestAnimationFrame(() => panel.scrollIntoView({ block: 'start' }))
+        },
+      })),
+    ),
     ...['1996 – 2026', 'Around the world'].map((label, i) => ({
       label,
       category: 'Field guide',
@@ -769,9 +797,9 @@ function search() {
   const field = $<HTMLInputElement>('#query')
   function filter() {
     const q = field.value.trim().toLowerCase()
-    const hits = entries.filter((e) =>
-      (e.label + ' ' + e.category + ' ' + e.keywords).toLowerCase().includes(q),
-    )
+    const hits = entries
+      .filter((e) => (e.label + ' ' + e.category + ' ' + e.keywords).toLowerCase().includes(q))
+      .sort((a, b) => Number(b.label.toLowerCase() === q) - Number(a.label.toLowerCase() === q))
     $('#matches').innerHTML =
       hits
         .map((e) => '<button class="item">' + e.label + '<small>' + e.category + '</small></button>')

@@ -5,4 +5,6 @@ dist
 test-results
 playwright-report
 .DS_Store
+BeneathTheDial.html
+
 Watchcraft.html
